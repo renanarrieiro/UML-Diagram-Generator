@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Diagramas UML - Diagrama de Sequência</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Gerador de Diagramas UML</h1>
+            <p>Diagrama de Sequência</p>
+        </header>
+
+        <div class="main-content">
+            <!-- COLUNA 1: CONTROLES -->
+            <div class="controls-section">
+                <h2>Controles</h2>
+
+                <div class="section load-section">
+                    <h3>Carregar Código PlantUML</h3>
+                    <textarea id="code-input" placeholder="Cole aqui o código PlantUML do seu diagrama de sequência..."></textarea>
+                    <button onclick="loadFromCode()">Carregar Diagrama</button>
+                </div>
+
+                <div class="section">
+                    <h3>Participantes</h3>
+                    <div id="participants-list"></div>
+                    <div class="add-section">
+                        <input type="text" id="participant-input" placeholder="Nome do participante">
+                        <button onclick="addParticipant()">Adicionar Participante</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Adicionar Mensagem</h3>
+                    <div class="add-section message-form">
+                        <select id="message-from">
+                            <option value="">De...</option>
+                        </select>
+                        <select id="message-to">
+                            <option value="">Para...</option>
+                        </select>
+                        <input type="text" id="message-text" placeholder="Texto da mensagem">
+                        <select id="message-type">
+                            <option value="sync">Síncrona (->)</option>
+                            <option value="async">Assíncrona (-->>)</option>
+                            <option value="return">Retorno (-->)</option>
+                            <option value="create">Criar objeto</option>
+                            <option value="destroy">Destruir objeto</option>
+                        </select>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="message-activate-source"> Ativar origem
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="message-activate"> Ativar destino
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="message-deactivate"> Desativar origem
+                        </label>
+                        <button onclick="addMessage()">Adicionar Mensagem</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Adicionar Elemento</h3>
+                    <div class="helper-text">
+                        <strong>💡 Dica:</strong> Fragmentos como Loop, Alt, Opt devem ser fechados com "End".
+                        Use os botões ▲▼ para organizar a ordem.
+                    </div>
+                    <div class="add-section element-form">
+                        <select id="element-type">
+                            <option value="">Tipo de elemento...</option>
+                            <option value="note">Nota</option>
+                            <option value="alt">Alt (Alternativa/If)</option>
+                            <option value="else">Else</option>
+                            <option value="opt">Opt (Opcional)</option>
+                            <option value="loop">Loop (Repetição)</option>
+                            <option value="par">Par (Paralelo)</option>
+                            <option value="break">Break</option>
+                            <option value="end">End (Fechar fragmento)</option>
+                        </select>
+                        <div id="element-options" style="display: none;">
+                            <select id="element-participant" style="display: none;">
+                                <option value="">Participante...</option>
+                            </select>
+                            <select id="element-position" style="display: none;">
+                                <option value="right">Direita</option>
+                                <option value="left">Esquerda</option>
+                                <option value="over">Sobre</option>
+                            </select>
+                            <input type="text" id="element-text" placeholder="Texto/Condição" style="display: none;">
+                        </div>
+                        <button onclick="addElement()">Adicionar Elemento</button>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h3>Tema do Diagrama</h3>
+                    <select id="diagram-theme">
+                        <option value="">Padrão (sem tema)</option>
+                        <option value="material">Material - Azul moderno</option>
+                        <option value="bluegray">Blue Gray - Cinza azulado</option>
+                        <option value="superhero">Superhero - Escuro vibrante</option>
+                        <option value="sketchy">Sketchy - Desenhado à mão</option>
+                        <option value="vibrant">Vibrant - Cores vibrantes</option>
+                        <option value="plain">Plain - Preto e branco</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button class="primary" onclick="generateDiagram()">Gerar Diagrama</button>
+                    <button onclick="clearAll()">Limpar Tudo</button>
+                </div>
+            </div>
+
+            <!-- COLUNA 2: SEQUÊNCIA DO DIAGRAMA -->
+            <div class="items-section">
+                <h2>Sequência do Diagrama</h2>
+                <p class="sequence-hint">Ordem exata de execução do diagrama</p>
+                <div id="unified-list"></div>
+            </div>
+
+            <!-- COLUNA 3: RESULTADO -->
+            <div class="output-section">
+                <h2>Resultado</h2>
+                <div id="diagram-output">
+                    <p class="placeholder">O diagrama aparecerá aqui após a geração</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para visualização em tela cheia -->
+    <div id="diagram-modal" class="modal" onclick="closeDiagramModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modal-diagram-img" class="modal-content" onclick="event.stopPropagation()">
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
