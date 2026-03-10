@@ -99,6 +99,10 @@ document.addEventListener('DOMContentLoaded', function() {
                 optionsContainer.style.display = 'flex';
                 textInput.style.display = 'block';
                 textInput.placeholder = 'Condição (opcional)';
+            } else if (type === 'divider') {
+                optionsContainer.style.display = 'flex';
+                textInput.style.display = 'block';
+                textInput.placeholder = 'Texto do divisor';
             }
         });
     }
@@ -240,6 +244,13 @@ function addElement() {
     } else if (type === 'else') {
         const condition = document.getElementById('element-text').value.trim();
         element.condition = condition;
+    } else if (type === 'divider') {
+        const text = document.getElementById('element-text').value.trim();
+        if (!text) {
+            alert('Por favor, insira o texto do divisor');
+            return;
+        }
+        element.text = text;
     }
 
     elements.push(element);
@@ -284,6 +295,8 @@ function renderElements() {
 
         if (e.elementType === 'note') {
             displayText = `Nota (${e.position}): ${e.text} - ${e.participant}`;
+        } else if (e.elementType === 'divider') {
+            displayText = `DIVIDER: ${e.text}`;
         } else if (e.condition) {
             displayText = `${e.elementType.toUpperCase()}: ${e.condition}`;
         }
@@ -482,13 +495,15 @@ function renderUnifiedList() {
 
             if (e.elementType === 'note') {
                 displayText = `Nota (${e.position}): ${e.text} - ${e.participant}`;
+            } else if (e.elementType === 'divider') {
+                displayText = `DIVIDER: ${e.text}`;
             } else if (e.condition) {
                 displayText = `${e.elementType.toUpperCase()}: ${e.condition}`;
             }
 
             if (['else', 'end'].includes(e.elementType)) {
                 indent = '  ← ';
-            } else if (['alt', 'opt', 'loop', 'par', 'break'].includes(e.elementType)) {
+            } else if (['alt', 'opt', 'loop', 'par', 'break', 'divider'].includes(e.elementType)) {
                 indent = '▶ ';
             }
 
@@ -544,6 +559,13 @@ function renderUnifiedList() {
                         <div class="edit-field">
                             <label>Condição:</label>
                             <input type="text" id="edit-elem-condition-${item.index}" value="${e.condition || ''}" placeholder="${e.elementType === 'else' ? 'Condição (opcional)' : 'Condição'}">
+                        </div>
+                    `;
+                } else if (e.elementType === 'divider') {
+                    formContent += `
+                        <div class="edit-field">
+                            <label>Texto:</label>
+                            <input type="text" id="edit-elem-text-${item.index}" value="${e.text || ''}" placeholder="Texto do divisor">
                         </div>
                     `;
                 } else {
@@ -738,6 +760,13 @@ function saveEdit(type, index) {
         } else if (elementType === 'else') {
             const condition = document.getElementById(`edit-elem-condition-${index}`).value.trim();
             elements[index].condition = condition;
+        } else if (elementType === 'divider') {
+            const text = document.getElementById(`edit-elem-text-${index}`).value.trim();
+            if (!text) {
+                alert('Preencha o texto do divisor');
+                return;
+            }
+            elements[index].text = text;
         }
     }
 

@@ -166,6 +166,17 @@ def parse_plantuml_code(code):
             order_counter += 1
             continue
 
+        # Parse divider/separator
+        divider_match = re.match(r'==\s*(.+?)\s*==$', line)
+        if divider_match:
+            elements.append({
+                'elementType': 'divider',
+                'text': divider_match.group(1),
+                'order': order_counter
+            })
+            order_counter += 1
+            continue
+
         # Parse note
         note_match = re.match(r'note\s+(left|right|over)\s+of\s+"([^"]+)"\s*:\s*(.+)', line, re.IGNORECASE)
         if note_match:
@@ -449,6 +460,10 @@ def generate_sequence_diagram(participants, messages, elements=None, theme=''):
             elif element_type == 'break':
                 condition = element.get('condition', '')
                 lines.append(f"break {condition}")
+
+            elif element_type == 'divider':
+                text = element.get('text', '')
+                lines.append(f"== {text} ==")
 
     lines.append("@enduml")
 
