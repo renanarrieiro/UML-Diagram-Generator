@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=65", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uml-diagram-generator"
+version = "0.1.0"
+description = "Web app to build UML sequence diagrams and PlantUML code."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "Flask==3.0.0",
+    "Werkzeug==3.0.1",
+    "asgiref>=3.8.1",
+    "uvicorn>=0.30.0",
+]
+
+[tool.setuptools]
+packages = ["app"]

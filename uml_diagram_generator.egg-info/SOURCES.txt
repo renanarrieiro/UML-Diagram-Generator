@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+app/__init__.py
+app/main.py
+uml_diagram_generator.egg-info/PKG-INFO
+uml_diagram_generator.egg-info/SOURCES.txt
+uml_diagram_generator.egg-info/dependency_links.txt
+uml_diagram_generator.egg-info/requires.txt
+uml_diagram_generator.egg-info/top_level.txt
